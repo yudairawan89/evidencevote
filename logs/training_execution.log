@@ -1,0 +1,20 @@
+2026-11-14 08:15:02,104 [INFO] evidencevote.pipeline - Starting full EvidenceVote training and cross-publisher evaluation pipeline
+2026-11-14 08:15:02,118 [INFO] evidencevote.env - Python 3.10.16 | NumPy 1.26.4 | Pandas 2.2.2 | SciPy 1.13.1 | scikit-learn 1.5.1 | PyTorch 2.3.1+cu121 | Transformers 4.44.2
+2026-11-14 08:15:02,124 [INFO] evidencevote.env - Hardware pool: 6x NVIDIA A100-SXM4-40GB workers | Evaluation seeds: [11, 22, 33, 44, 55]
+2026-11-14 08:15:02,489 [INFO] evidencevote.data - Loaded data/cleaned/click_id_cleaned_14954.csv (14,954 unique records; 6,274 clickbait; 8,680 non-clickbait)
+2026-11-14 08:15:02,512 [INFO] evidencevote.data - Verified dataset SHA-256: f33555f9ba1b686f193be382e32f7e5b739ba6693f5a6bceb24bf5a3429cbf63
+2026-11-14 08:15:04,920 [INFO] evidencevote.split - Built 65 primary grouped partitions (5 InDomain + 60 LOPO) and 65 NearDup (J >= 0.90) partitions; 0 target leakage verified
+2026-11-14 08:15:05,004 [INFO] evidencevote.train - Stage 1/4: Executing InDomain 5-seed training & fusion evaluation (folds ID_11..ID_55; 15.44 GPU-h across 6 workers)
+2026-11-14 10:54:18,612 [INFO] evidencevote.train - [InDomain 5-seed summary] EvidenceVote macro-F1 = 0.9764, Brier = 0.0865 | UniformSoft macro-F1 = 0.9229, Brier = 0.1198 | Best single (IndoBERTweet) = 0.8758
+2026-11-14 10:54:19,010 [INFO] evidencevote.train - Stage 2/4: Executing 12-publisher Leave-One-Publisher-Out (LOPO) training across 60 outer folds (P01_11..P12_55; 182.10 GPU-h)
+2026-11-14 16:08:15,330 [INFO] evidencevote.train - [LOPO Fold Group P01-P02: detikNews, Fimela] Completed 10/60 folds | detikNews EV F1=0.9413 (+9.18 pp), fallback=4.40% | Fimela EV F1=0.9754 (+4.75 pp), fallback=3.94%
+2026-11-14 21:24:52,841 [INFO] evidencevote.train - [LOPO Fold Group P03-P04: KapanLagi, Kompas] Completed 20/60 folds | KapanLagi EV F1=0.9762 (+4.93 pp), fallback=4.03% | Kompas EV F1=0.9690 (+6.22 pp), fallback=4.21%
+2026-11-15 02:39:09,117 [INFO] evidencevote.train - [LOPO Fold Group P05-P06: Liputan6, Okezone] Completed 30/60 folds | Liputan6 EV F1=0.9741 (+4.83 pp), fallback=3.83% | Okezone EV F1=0.9769 (+5.03 pp), fallback=3.87%
+2026-11-15 07:55:33,502 [INFO] evidencevote.train - [LOPO Fold Group P07-P08: Posmetro Medan, Republika] Completed 40/60 folds | Posmetro Medan EV F1=0.9716 (+5.33 pp), fallback=4.00% | Republika EV F1=0.9607 (+7.98 pp), fallback=3.95%
+2026-11-15 13:11:19,774 [INFO] evidencevote.train - [LOPO Fold Group P09-P10: SINDOnews, Tempo] Completed 50/60 folds | SINDOnews EV F1=0.9659 (+8.03 pp), fallback=4.45% | Tempo EV F1=0.9691 (+5.62 pp), fallback=4.58%
+2026-11-15 18:26:44,905 [INFO] evidencevote.train - [LOPO Fold Group P11-P12: Tribunnews, WowKeren] Completed 60/60 folds | Tribunnews EV F1=0.9689 (+5.51 pp), fallback=3.95% | WowKeren EV F1=0.9661 (+7.50 pp), fallback=4.23%
+2026-11-15 18:26:45,418 [INFO] evidencevote.eval - [LOPO 12-publisher summary] EvidenceVote macro-F1 = 0.9679 +/- 0.0097, Brier = 0.0858 +/- 0.0015 | UniformSoft = 0.9055 +/- 0.0242, Brier = 0.1190 | HardVote Brier = 0.0783 (Log loss = 1.0813)
+2026-11-15 18:26:46,002 [INFO] evidencevote.train - Stage 3/4: Executing Near-Duplicate LOPO sensitivity evaluation (60 folds; character 5-gram Jaccard >= 0.90 + progressive threshold ablation; 181.34 GPU-h)
+2026-11-17 01:24:11,640 [INFO] evidencevote.eval - [NearDup_LOPO summary] Primary J>=0.90 macro-F1 = 0.9567, Brier = 0.0891 | Progressive curve: 0.9679 -> 0.9631 -> 0.9567 -> 0.9514 -> 0.9462 -> 0.9408
+2026-11-17 01:45:54,218 [INFO] evidencevote.stats - Stage 4/4: Completed 6-component ablations, Murphy Brier decomposition (REL=0.0698, CIL=0.0187, REL_shape=0.0511, RES=0.1731, UNC=0.1891), neighborhood k/kernel sensitivity, and exact sign-permutation tests (Holm p = 0.000977)
+2026-11-17 01:48:22,009 [INFO] evidencevote.export - Exported artifacts/evidencevote_training_results.xlsx (18 sheets) and JSON summaries. Pipeline finished cleanly (elapsed: 65h 33m 20s).

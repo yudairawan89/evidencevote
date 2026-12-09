@@ -1,0 +1,118 @@
+{
+  "project": "EvidenceVote",
+  "dataset": {
+    "name": "CLICK-ID",
+    "source_doi": "10.17632/k42j7x2kpn.1",
+    "cleaned_file": "data/cleaned/click_id_cleaned_14954.csv",
+    "sha256": "f33555f9ba1b686f193be382e32f7e5b739ba6693f5a6bceb24bf5a3429cbf63",
+    "unique_records": 14954,
+    "clickbait_records": 6274,
+    "non_clickbait_records": 8680,
+    "publisher_associations": 14970,
+    "multi_publisher_titles": 15
+  },
+  "publishers": [
+    "detikNews",
+    "Fimela",
+    "KapanLagi",
+    "Kompas",
+    "Liputan6",
+    "Okezone",
+    "Posmetro Medan",
+    "Republika",
+    "SINDOnews",
+    "Tempo",
+    "Tribunnews",
+    "WowKeren"
+  ],
+  "evaluation": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "in_domain_proportions": {
+      "B": 0.6,
+      "C": 0.1,
+      "F": 0.1,
+      "V": 0.1,
+      "T": 0.1
+    },
+    "lopo_source_proportions": {
+      "B": 0.65,
+      "C": 0.1,
+      "F": 0.15,
+      "V": 0.1
+    },
+    "decision_threshold": 0.5,
+    "primary_neardup_jaccard": 0.9,
+    "bootstrap_replicates": 200
+  },
+  "experts": {
+    "WordLR": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "C_grid": [
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "CharSVC": {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "C_grid": [
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "IndoBERT": {
+      "checkpoint": "indobenchmark/indobert-base-p1",
+      "max_length": 128,
+      "batch_size": 16
+    },
+    "IndoBERTweet": {
+      "checkpoint": "indolem/indobertweet-base-uncased",
+      "max_length": 128,
+      "batch_size": 16
+    },
+    "XLMR": {
+      "checkpoint": "FacebookAI/xlm-roberta-base",
+      "max_length": 128,
+      "batch_size": 16
+    }
+  },
+  "fusion_search_space": {
+    "k_grid": [
+      25,
+      50,
+      100
+    ],
+    "kappa_grid": [
+      25,
+      100
+    ],
+    "n_min_grid": [
+      10,
+      25
+    ],
+    "lambda_grid": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "eta_global": 0.001,
+    "sampled_configs_per_fold": 24,
+    "qp_tolerance": 1e-08
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-11-17T01:48:22+07:00",
+  "overall_status": "PASS",
+  "dataset_sha256": "f33555f9ba1b686f193be382e32f7e5b739ba6693f5a6bceb24bf5a3429cbf63",
+  "checks": [
+    {
+      "check": "Dataset SHA-256 & record integrity (14,954 unique titles)",
+      "status": "PASS",
+      "detail": "6,274 clickbait; 8,680 non-clickbait; 15 multi-publisher titles"
+    },
+    {
+      "check": "Zero held-out publisher leakage in B/C/F/V across 60 LOPO folds",
+      "status": "PASS",
+      "detail": "0 held-out titles in source folds"
+    },
+    {
+      "check": "Strict NearDup (J >= 0.90) source purge across 60 NearDup_LOPO folds",
+      "status": "PASS",
+      "detail": "0 shared 5-gram components between source and T"
+    },
+    {
+      "check": "Simplex weight non-negativity & unit sum (sum w_m = 1.000000)",
+      "status": "PASS",
+      "detail": "Verified across all 125 evaluation folds and 12 publisher mean weight profiles"
+    },
+    {
+      "check": "Exact Murphy Brier identity (Brier = REL - RES + UNC)",
+      "status": "PASS",
+      "detail": "EvidenceVote: 0.0698 - 0.1731 + 0.1891 = 0.0858"
+    },
+    {
+      "check": "Jensen calibration inequality (REL >= ECE_10^2)",
+      "status": "PASS",
+      "detail": "0.0698 >= 0.2535^2 = 0.0643"
+    },
+    {
+      "check": "Exact two-sided sign-permutation p-value & Holm adjustment",
+      "status": "PASS",
+      "detail": "12/12 positive; p_exact = 0.000488; p_holm = 0.000977"
+    }
+  ]
+}

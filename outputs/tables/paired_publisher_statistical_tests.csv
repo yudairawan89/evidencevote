@@ -1,0 +1,5 @@
+comparator,outcome,role,mean_gain,ci_95_low,ci_95_high,positive_publishers,exact_p,holm_p
+UniformSoft,macro_f1,Confirmatory,6.2432,5.2738,7.2125,12/12,0.000488,0.000977
+UniformSoft,brier,Confirmatory,0.0331,0.0321,0.0342,12/12,0.000488,0.000977
+GlobalQuadratic,macro_f1,Exploratory,7.5685,6.5147,8.6223,12/12,0.000488,
+GlobalQuadratic,brier,Exploratory,0.0343,0.0332,0.0354,12/12,0.000488,

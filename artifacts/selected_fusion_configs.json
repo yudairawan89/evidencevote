@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-11-17T01:48:22+07:00",
+  "selection_criterion": "Minimize source validation (V) Brier score; tie-break within 1e-6 by V macro-F1 then fusion latency",
+  "lopo_publisher_modal_configs": [
+    {
+      "heldout_publisher": "Fimela",
+      "modal_k": 100,
+      "modal_kappa": 25,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.08574305481397074,
+      "mean_V_macro_f1": 0.9753812719011977
+    },
+    {
+      "heldout_publisher": "KapanLagi",
+      "modal_k": 25,
+      "modal_kappa": 25,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.08508164538398086,
+      "mean_V_macro_f1": 0.9755638780663387
+    },
+    {
+      "heldout_publisher": "Kompas",
+      "modal_k": 25,
+      "modal_kappa": 25,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.08513937745282321,
+      "mean_V_macro_f1": 0.9727793223322105
+    },
+    {
+      "heldout_publisher": "Liputan6",
+      "modal_k": 50,
+      "modal_kappa": 100,
+      "modal_n_min": 10,
+      "modal_lambda": 0.001,
+      "mean_V_brier": 0.08508218588553343,
+      "mean_V_macro_f1": 0.9767657115813903
+    },
+    {
+      "heldout_publisher": "Okezone",
+      "modal_k": 25,
+      "modal_kappa": 100,
+      "modal_n_min": 10,
+      "modal_lambda": 0.001,
+      "mean_V_brier": 0.08878913712919319,
+      "mean_V_macro_f1": 0.9746766927074925
+    },
+    {
+      "heldout_publisher": "Posmetro Medan",
+      "modal_k": 50,
+      "modal_kappa": 25,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.0861949198568144,
+      "mean_V_macro_f1": 0.9747500114179128
+    },
+    {
+      "heldout_publisher": "Republika",
+      "modal_k": 100,
+      "modal_kappa": 100,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.08420285492171495,
+      "mean_V_macro_f1": 0.977840687975408
+    },
+    {
+      "heldout_publisher": "SINDOnews",
+      "modal_k": 25,
+      "modal_kappa": 100,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.08440674850655193,
+      "mean_V_macro_f1": 0.9739551384596485
+    },
+    {
+      "heldout_publisher": "Tempo",
+      "modal_k": 50,
+      "modal_kappa": 25,
+      "modal_n_min": 10,
+      "modal_lambda": 0.001,
+      "mean_V_brier": 0.08672814775512887,
+      "mean_V_macro_f1": 0.9758569231768826
+    },
+    {
+      "heldout_publisher": "Tribunnews",
+      "modal_k": 25,
+      "modal_kappa": 25,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.08591733760683729,
+      "mean_V_macro_f1": 0.9712301527885039
+    },
+    {
+      "heldout_publisher": "WowKeren",
+      "modal_k": 50,
+      "modal_kappa": 100,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.08679031114769581,
+      "mean_V_macro_f1": 0.9719127093168684
+    },
+    {
+      "heldout_publisher": "detikNews",
+      "modal_k": 50,
+      "modal_kappa": 100,
+      "modal_n_min": 10,
+      "modal_lambda": 0.01,
+      "mean_V_brier": 0.08724435636955075,
+      "mean_V_macro_f1": 0.9737186245776437
+    }
+  ]
+}

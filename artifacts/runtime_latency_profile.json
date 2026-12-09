@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-11-17T01:48:22+07:00",
+  "mean_test_fold_size": {
+    "InDomain": 1495.4,
+    "LOPO": 1247.5,
+    "NearDup_LOPO": 1247.5
+  },
+  "experts_mean_durations": {
+    "CharSVC": {
+      "training_s": 19.78,
+      "test_inference_s": 0.376,
+      "per_headline_ms": 0.302
+    },
+    "WordLR": {
+      "training_s": 20.75,
+      "test_inference_s": 0.349,
+      "per_headline_ms": 0.28
+    },
+    "IndoBERT": {
+      "training_s": 3661.18,
+      "test_inference_s": 24.979,
+      "per_headline_ms": 20.024
+    },
+    "IndoBERTweet": {
+      "training_s": 3621.48,
+      "test_inference_s": 24.957,
+      "per_headline_ms": 20.005
+    },
+    "XLMR": {
+      "training_s": 3588.63,
+      "test_inference_s": 25.172,
+      "per_headline_ms": 20.178
+    }
+  },
+  "fusion_stage_durations": {
+    "InDomain": {
+      "retrieval_s": 0.06034,
+      "bootstrap_s": 0.16512,
+      "optimization_s": 0.07412,
+      "per_headline_ms": 0.2
+    },
+    "LOPO": {
+      "retrieval_s": 0.05154,
+      "bootstrap_s": 0.14826,
+      "optimization_s": 0.07387,
+      "per_headline_ms": 0.219
+    },
+    "NearDup_LOPO": {
+      "retrieval_s": 0.04701,
+      "bootstrap_s": 0.15292,
+      "optimization_s": 0.07537,
+      "per_headline_ms": 0.221
+    }
+  }
+}
